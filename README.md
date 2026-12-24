@@ -1,5 +1,16 @@
 # 🗣️ Blender Lip Sync Addon
 
+> **This is a modified fork, not the official add-on.** The original is [Charley3d/lip-sync](https://github.com/Charley3d/lip-sync) by Charley 3D, who wrote Lip Sync and deserves the credit for it. It is based on version 2.3.2 and keeps the same licence, GPL-3.0-or-later.
+>
+> **Changed on 25 December 2026, version 2.3.3-blender5, to run in Blender 5:**
+> - Added the Python 3.13 builds of cffi, charset_normalizer, regex and rpds_py, in the same versions as before. The Python 3.11 builds are still included.
+> - Sprite sheet and pose animation read curves from action slots, because Blender 5 removed `Action.fcurves`.
+> - Settings are read and written as properties, because `props["name"]` no longer reaches them in Blender 5. This also fixes the language download that stayed on "Downloading...".
+> - The add-on still starts when the language list cannot be reached.
+> - Added the English sounds in "go", "under" and "first", which were treated as unknown.
+>
+> Tested in Blender 5.3.1 on macOS (Apple silicon) only. Build it with `blender --command extension build --split-platforms`.
+
 Official Documentation: [https://docs.cgpoly.io](https://docs.cgpoly.io/lip-sync-documentation)
 
 A **Blender addon** for automatic lip-syncing based on audio input.  

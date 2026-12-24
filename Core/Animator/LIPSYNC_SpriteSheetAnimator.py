@@ -9,6 +9,9 @@ from ...lipsync_types import BpyAction, BpyActionChannelbag, BpyActionSlot, BpyA
 from .LIPSYNC2D_ShapeKeysAnimator import LIPSYNC2D_ShapeKeysAnimator
 from ..Timeline.LIPSYNC2D_TimeConversion import LIPSYNC2D_TimeConversion
 
+from ...LIPSYNC2D_Utils import action_fcurves
+
+
 class LIPSYNC_SpriteSheetAnimator:
     """
     Class responsible for handling sprite sheet animation specifically for lipsync. It provides functionalities
@@ -59,7 +62,7 @@ class LIPSYNC_SpriteSheetAnimator:
         """
         action = obj.animation_data.action if obj.animation_data else None
         if action:
-            for fcurve in action.fcurves:
+            for fcurve in action_fcurves(action, obj.animation_data.action_slot):
                 if fcurve.data_path == "lipsync2d_props.lip_sync_2d_sprite_sheet_index":
                     fcurve.keyframe_points.clear()
 
@@ -130,7 +133,7 @@ class LIPSYNC_SpriteSheetAnimator:
         if self.is_first_word:
             for fcurve in self.channelbag.fcurves:
                 fcurve: bpy.types.FCurve
-                value = props["lip_sync_2d_viseme_sil"]
+                value = props.lip_sync_2d_viseme_sil
                 frame = max(LIPSYNC2D_Timeline.get_frame_start(),
                             self.word_start_frame - max(1, self.in_between_frame_threshold))
                 fcurve.keyframe_points.insert(frame, value=value, options={"FAST"})
@@ -206,7 +209,7 @@ class LIPSYNC_SpriteSheetAnimator:
         action = obj.animation_data.action if obj.animation_data else None
 
         if action:
-            for fcurve in action.fcurves:
+            for fcurve in action_fcurves(action, obj.animation_data.action_slot):
                 for keyframe in fcurve.keyframe_points:
                     keyframe.interpolation = 'CONSTANT'
 

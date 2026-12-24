@@ -186,7 +186,11 @@ class LIPSYNC2D_VoskHelper():
             during processing.
         :return: This method does not return any value.
         """
-        list_request = requests.get(MODEL_LIST_URL)
+        try:
+            list_request = requests.get(MODEL_LIST_URL, timeout=10)
+        except requests.RequestException as e:
+            print(f"Lip Sync: could not refresh the language list: {e}")
+            return
         if list_request:
             try:
                 with open(LIPSYNC2D_VoskHelper.get_language_list_file(), "w", encoding="utf-8") as f:
@@ -314,6 +318,6 @@ class LIPSYNC2D_VoskHelper():
             if addon is None or addon.preferences is None:
                 return
 
-            addon.preferences["is_downloading"] = False
+            addon.preferences.is_downloading = False
 
             return None

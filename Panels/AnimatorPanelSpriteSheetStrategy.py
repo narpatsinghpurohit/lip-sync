@@ -42,13 +42,13 @@ class AnimatorPanelSpriteSheetStrategy(AnimatorPanelMixin):
             panel_body.separator(factor=1)
 
             row = panel_body.row(align=True)
-            if self.props["lip_sync_2d_sprite_sheet_format"] == 3:
+            if self.props.lip_sync_2d_sprite_sheet_format == "VLINE":
                 row.prop(self.props, "lip_sync_2d_sprite_sheet_rows")
-            elif self.props["lip_sync_2d_sprite_sheet_format"] == 2:
+            elif self.props.lip_sync_2d_sprite_sheet_format == "HLINE":
                 row.prop(self.props, "lip_sync_2d_sprite_sheet_columns")
-            elif self.props["lip_sync_2d_sprite_sheet_format"] == 0:
+            elif self.props.lip_sync_2d_sprite_sheet_format == "SQUARE":
                 row.prop(self.props, "lip_sync_2d_sprite_sheet_rows")
-            elif self.props["lip_sync_2d_sprite_sheet_format"] == 1:
+            elif self.props.lip_sync_2d_sprite_sheet_format == "RECTANGLE":
                 row.prop(self.props, "lip_sync_2d_sprite_sheet_columns")
                 row.prop(self.props, "lip_sync_2d_sprite_sheet_rows")
 

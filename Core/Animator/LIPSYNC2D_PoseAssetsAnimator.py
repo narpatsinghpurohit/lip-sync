@@ -31,6 +31,9 @@ from ...lipsync_types import (
 )
 
 
+from ...LIPSYNC2D_Utils import action_fcurves
+
+
 class LIPSYNC2D_PoseAssetsAnimator:
     """
     A class designed to manage lip-sync animation using pose assets in Blender.
@@ -177,10 +180,12 @@ class LIPSYNC2D_PoseAssetsAnimator:
         :param interpolation: The interpolation type for the keyframes.
         :type interpolation: Literal["LINEAR"]
         """
+        pose_fcurves = {
+            (c.data_path, c.array_index): c
+            for c in action_fcurves(pose_action, pose_action.slots[0] if pose_action.slots else None)
+        }
         for fcurve in self.channelbag.fcurves:
-            pose_asset_fcurve = pose_action.fcurves.find(
-                fcurve.data_path, index=fcurve.array_index
-            )
+            pose_asset_fcurve = pose_fcurves.get((fcurve.data_path, fcurve.array_index))
             if pose_asset_fcurve is None:
                 continue
 

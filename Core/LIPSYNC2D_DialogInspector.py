@@ -27,7 +27,7 @@ class LIPSYNC2D_DialogInspector:
 
     @staticmethod
     def ipaphoneme_to_viseme(ipa_phoneme: str):
-        clean = ipa_phoneme.strip("ː̥̬̃012")  # remove length, nasal, stress etc
+        clean = ipa_phoneme.strip("ː̥̬̃012ˈˌ̩")  # remove length, nasal, stress etc
         return phoneme_to_viseme.get(clean, "UNK")
 
     def get_word_timing(self, recognized_word) -> WordTiming:

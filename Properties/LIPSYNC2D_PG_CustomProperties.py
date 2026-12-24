@@ -10,16 +10,25 @@ from ..lipsync_types import BpyContext
 from ..Core.phoneme_to_viseme import viseme_items_mpeg4_v2 as viseme_items
 
 
+# Since Blender 5, self["name"] no longer reaches a declared property, so the updates below use the property itself.
+# A write is skipped when the value is already right, which also stops the updates from calling each other forever.
+def set_if_new(self, name, value):
+    if getattr(self, name) != value:
+        setattr(self, name, value)
+
+
 def update_rig_type_advanced(self, context):
     if self.lip_sync_2d_rig_type_advanced:
-        self["lip_sync_2d_rig_type_basic"] = False
-    self["lip_sync_2d_rig_type_advanced"] = True
+        set_if_new(self, "lip_sync_2d_rig_type_basic", False)
+    elif not self.lip_sync_2d_rig_type_basic:
+        self.lip_sync_2d_rig_type_advanced = True
 
 
 def update_rig_type_basic(self, context):
     if self.lip_sync_2d_rig_type_basic:
-        self["lip_sync_2d_rig_type_advanced"] = False
-    self["lip_sync_2d_rig_type_basic"] = True
+        set_if_new(self, "lip_sync_2d_rig_type_advanced", False)
+    elif not self.lip_sync_2d_rig_type_advanced:
+        self.lip_sync_2d_rig_type_basic = True
 
 
 def update_sprite_sheet(self: bpy.types.bpy_struct, context: bpy.types.Context):
@@ -50,30 +59,25 @@ def update_sprite_sheet(self: bpy.types.bpy_struct, context: bpy.types.Context):
     if not isinstance(image_node, bpy.types.ShaderNodeTexImage):
         return
 
-    image_node.image = self["lip_sync_2d_sprite_sheet"]
+    image_node.image = self.lip_sync_2d_sprite_sheet
 
     return None
 
 
 def update_sprite_sheet_format(self: bpy.types.bpy_struct, context: bpy.types.Context):
-    spritesheet_format = self["lip_sync_2d_sprite_sheet_format"]
+    spritesheet_format = self.lip_sync_2d_sprite_sheet_format
 
-    if spritesheet_format == 0:
-        self["lip_sync_2d_sprite_sheet_rows"] = self["lip_sync_2d_sprite_sheet_columns"]
-    elif spritesheet_format == 2:
-        self["lip_sync_2d_sprite_sheet_rows"] = 1
-    elif spritesheet_format == 3:
-        self["lip_sync_2d_sprite_sheet_columns"] = 1
+    if spritesheet_format == "SQUARE":
+        set_if_new(self, "lip_sync_2d_sprite_sheet_rows", self.lip_sync_2d_sprite_sheet_columns)
+    elif spritesheet_format == "HLINE":
+        set_if_new(self, "lip_sync_2d_sprite_sheet_rows", 1)
+    elif spritesheet_format == "VLINE":
+        set_if_new(self, "lip_sync_2d_sprite_sheet_columns", 1)
 
 
 def update_sprite_sheet_rows(self: bpy.types.bpy_struct, context: bpy.types.Context):
-    if "lip_sync_2d_sprite_sheet_format" not in self:
-        return
-
-    spritesheet_format = self["lip_sync_2d_sprite_sheet_format"]
-
-    if spritesheet_format == 0:
-        self["lip_sync_2d_sprite_sheet_columns"] = self["lip_sync_2d_sprite_sheet_rows"]
+    if self.lip_sync_2d_sprite_sheet_format == "SQUARE":
+        set_if_new(self, "lip_sync_2d_sprite_sheet_columns", self.lip_sync_2d_sprite_sheet_rows)
 
 
 def shape_keys_list(self: bpy.types.bpy_struct, context: bpy.types.Context | None):

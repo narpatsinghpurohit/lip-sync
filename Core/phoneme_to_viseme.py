@@ -31,6 +31,9 @@ phoneme_to_viseme_arkit_v2 = {
     "ʀ": "RR",
     "ɹ": "RR",
     "ɻ": "RR",
+    "ɚ": "RR",  # under, over
+    "ɝ": "RR",
+    "ɜ": "RR",  # girl, first
     # DD – default consonants
     "t": "DD",
     "d": "DD",
@@ -48,6 +51,7 @@ phoneme_to_viseme_arkit_v2 = {
     # kk – velar stops
     "k": "kk",
     "g": "kk",
+    "ɡ": "kk",  # U+0261, the g that eSpeak writes
     # nn – nasal group + "L"
     "n": "nn",
     "ŋ": "nn",
@@ -75,6 +79,7 @@ phoneme_to_viseme_arkit_v2 = {
     # ih – high front
     "i": "ih",
     "ɪ": "ih",
+    "ᵻ": "ih",
     "y": "ih",
     "iː": "ih",
     "ʏ": "ih",
